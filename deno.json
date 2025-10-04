@@ -1,0 +1,63 @@
+{
+  "imports": {
+    "$fresh/": "https://deno.land/x/fresh@1.6.3/",
+    "preact": "https://esm.sh/preact@10.19.6",
+    "preact/": "https://esm.sh/preact@10.19.6/",
+    "preact-render-to-string": "https://esm.sh/*preact-render-to-string@6.2.2",
+    "@preact/signals": "https://esm.sh/*@preact/signals@1.2.2",
+    "@preact/signals-core": "https://esm.sh/*@preact/signals-core@1.5.1",
+    "twind": "https://esm.sh/twind@0.16.19",
+    "twind/": "https://esm.sh/twind@0.16.19/",
+    "std/": "https://deno.land/std@0.216.0/",
+    "stripe": "https://esm.sh/stripe@14.21.0",
+    "claude": "https://esm.sh/@anthropic-ai/sdk@0.17.1",
+    "openai": "https://esm.sh/openai@4.28.0",
+    "drizzle-orm": "https://esm.sh/drizzle-orm@0.29.1",
+    "drizzle-orm/": "https://esm.sh/drizzle-orm@0.29.1/",
+    "better-sqlite3": "https://esm.sh/better-sqlite3@9.2.2",
+    "resend": "https://esm.sh/resend@2.1.0",
+    "jose": "https://esm.sh/jose@5.2.0",
+    "bcrypt": "https://esm.sh/bcrypt@5.1.1",
+    "uuid": "https://esm.sh/uuid@9.0.1",
+    "date-fns": "https://esm.sh/date-fns@2.30.0",
+    "zod": "https://esm.sh/zod@3.22.4"
+  },
+  "tasks": {
+    "check": "deno fmt --check && deno lint && deno check **/*.ts && deno check **/*.tsx",
+    "cli": "echo \"import '\$fresh/src/dev/cli.ts'\" | deno run --unstable -A -",
+    "manifest": "deno task cli manifest $(pwd)",
+    "start": "deno run -A --watch=static/,routes/ dev.ts",
+    "build": "deno run -A dev.ts build",
+    "preview": "deno run -A main.ts",
+    "update": "deno run -A -r https://fresh.deno.dev/update .",
+    "db:generate": "drizzle-kit generate:sqlite",
+    "db:push": "drizzle-kit push:sqlite",
+    "db:studio": "drizzle-kit studio"
+  },
+  "compilerOptions": {
+    "allowJs": true,
+    "lib": ["deno.window"],
+    "strict": true,
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact",
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true
+  },
+  "lint": {
+    "rules": {
+      "tags": ["recommended"]
+    }
+  },
+  "fmt": {
+    "useTabs": false,
+    "lineWidth": 120,
+    "indentWidth": 2,
+    "semiColons": true,
+    "singleQuote": true,
+    "proseWrap": "preserve",
+    "include": ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx", "**/*.json"]
+  },
+  "nodeModulesDir": false
+}
